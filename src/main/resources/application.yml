@@ -20,9 +20,9 @@ spring:
   # DATABASE (POSTGRESQL) CONFIGURATION
   # ----------------------------------------
   datasource:
-    url: jdbc:postgresql://localhost:5432/taskmanagerdb # Your PostgreSQL database URL
-    username:  # Your database username
-    password:  # Your database password
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
 
   # ----------------------------------------
@@ -45,10 +45,9 @@ application:
     jwt:
       # IMPORTANT: Generate a secure, long, random Base64-encoded secret key for production.
       # You can generate one online or with: `openssl rand -base64 32` or `openssl rand -base64 64`
-      secret-key: 2w6u7iTDWcU7Wlu7IjySRtClSRMVLdOqnRZ1ZGneg==
-      # Token expiration times in milliseconds
-      access-token-expiration: 900000     # 15 minutes (15 * 60 * 1000)
-      refresh-token-expiration: 604800000 # 7 days (7 * 24 * 60 * 60 * 1000)
+      secret-key: ${JWT_SECRET}  # Loaded from environment
+      access-token-expiration: ${JWT_ACCESS_EXPIRATION:900000}     # default 15 min
+      refresh-token-expiration: ${JWT_REFRESH_EXPIRATION:604800000} # default 7 days
 
 # ===================================================================
 # LOGGING CONFIGURATION
