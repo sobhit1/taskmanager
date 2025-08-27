@@ -1,0 +1,78 @@
+# ===================================================================
+# SPRING BOOT APPLICATION CONFIGURATION
+# ===================================================================
+
+server:
+  port: 8080
+  # Configure graceful shutdown
+  shutdown: graceful
+  servlet:
+    context-path: /
+
+spring:
+  # ----------------------------------------
+  # APPLICATION INFO
+  # ----------------------------------------
+  application:
+    name: task-manager-api
+
+  # ----------------------------------------
+  # DATABASE (POSTGRESQL) CONFIGURATION
+  # ----------------------------------------
+  datasource:
+    url: jdbc:postgresql://localhost:5432/taskmanagerdb # Your PostgreSQL database URL
+    username:  # Your database username
+    password:  # Your database password
+    driver-class-name: org.postgresql.Driver
+
+  # ----------------------------------------
+  # JPA & HIBERNATE CONFIGURATION
+  # ----------------------------------------
+  jpa:
+    hibernate:
+      ddl-auto: update # In production, 'validate' or 'none' is recommended. 'update' is good for development.
+    show-sql: false # Set to 'true' to see SQL queries in the logs for debugging.
+    properties:
+      hibernate:
+        format_sql: true # Nicely formats the SQL logs if show-sql is true.
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+# ===================================================================
+# CUSTOM APPLICATION PROPERTIES
+# ===================================================================
+application:
+  security:
+    jwt:
+      # IMPORTANT: Generate a secure, long, random Base64-encoded secret key for production.
+      # You can generate one online or with: `openssl rand -base64 32` or `openssl rand -base64 64`
+      secret-key: 2w6u/RklNG4Rvvt7SFCKJ74F9UhGECh8w5nDWZyxo8oSRet9h7iTDWcU7Wlu7IjySRtClSRMVLdOqnRZ1ZGneg==
+      # Token expiration times in milliseconds
+      access-token-expiration: 900000     # 15 minutes (15 * 60 * 1000)
+      refresh-token-expiration: 604800000 # 7 days (7 * 24 * 60 * 60 * 1000)
+
+# ===================================================================
+# LOGGING CONFIGURATION
+# ===================================================================
+logging:
+  level:
+    root: INFO
+    # Set more specific log levels for debugging if needed
+    com.example.taskmanager: DEBUG
+    org.springframework.web: INFO
+    org.springframework.security: INFO
+    org.hibernate.SQL: DEBUG # Logs SQL statements at DEBUG level
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE # Logs bind parameters at TRACE level
+
+# ===================================================================
+# SPRINGDOC (SWAGGER UI) CONFIGURATION
+# ===================================================================
+springdoc:
+  api-docs:
+    path: /v3/api-docs # Path for the OpenAPI specification
+  swagger-ui:
+    path: /swagger-ui.html # Path for the Swagger UI interface
+    display-request-duration: true
+    groups-order: DESC
+    operations-sorter: method
+    tags-sorter: alpha
+  default-produces-media-type: application/json
