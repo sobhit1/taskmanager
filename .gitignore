@@ -11,7 +11,7 @@ dependency-reduced-pom.xml
 buildNumber.properties
 .mvn/
 
-# Allow tracking the maven wrapper jar, but ignore the rest of .mvn
+# Allow tracking the Maven wrapper JAR, but ignore the rest of .mvn
 !/.mvn/wrapper/maven-wrapper.jar
 
 # ===================================================================
@@ -20,6 +20,8 @@ buildNumber.properties
 logs/
 *.log
 *.tmp
+*.out
+*.bak
 
 # ===================================================================
 # IntelliJ IDEA
@@ -28,6 +30,7 @@ logs/
 *.iml
 *.iws
 *.ipr
+out/
 
 # ===================================================================
 # Eclipse / Spring Tool Suite (STS)
@@ -60,6 +63,14 @@ build/
 # ===================================================================
 .DS_Store
 Thumbs.db
+
+# ===================================================================
+# Env
+# ===================================================================
+application.yml
+application.yaml
+application.properties
+.env
 
 # ===================================================================
 # Miscellaneous

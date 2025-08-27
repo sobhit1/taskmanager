@@ -45,7 +45,7 @@ application:
     jwt:
       # IMPORTANT: Generate a secure, long, random Base64-encoded secret key for production.
       # You can generate one online or with: `openssl rand -base64 32` or `openssl rand -base64 64`
-      secret-key: 2w6u/RklNG4Rvvt7SFCKJ74F9UhGECh8w5nDWZyxo8oSRet9h7iTDWcU7Wlu7IjySRtClSRMVLdOqnRZ1ZGneg==
+      secret-key: 2w6u7iTDWcU7Wlu7IjySRtClSRMVLdOqnRZ1ZGneg==
       # Token expiration times in milliseconds
       access-token-expiration: 900000     # 15 minutes (15 * 60 * 1000)
       refresh-token-expiration: 604800000 # 7 days (7 * 24 * 60 * 60 * 1000)
